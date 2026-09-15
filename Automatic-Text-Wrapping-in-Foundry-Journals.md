@@ -20,11 +20,11 @@ figure.insert img {
 ```
 
 
-To facilitate this feature we need to remove the float and width rules from the figure itself and instead have them apply only to the figcaption and the img. The only rule remaining under the figure.insert is the margin.
+To facilitate this feature we need to remove the `float` and `width` rules from the figure itself and instead have them apply only to the `figure.insert figcaption` and the `figure.insert img`. The only rule remaining under the `figure.insert` is the margin.
 
-Under the figcaption we need to add a float: right, a clear:right, a width:33%, and a padding-top:0.25em I also add a margin 0 for the caption, personally.
+Under the `figure.insert figcaption` we need to add a `float: right`, a `clear: right`, a `width: 33%`, and a `padding-top: 0.25em` I also add a `margin: 0` for the caption, personally.
 
-Under img we need some of the same rules, a float:right, a width:33%, and a few others. You may already have a box-shadow:none rule but if you don’t consider adding one. Most importantly you need a new rule with shape-image-threshold, and set that to 0.1. Optionally, you can set a margin-bottom of about -1em, but your mileage will vary on that front, it will depend on the size of your caption and the bounding box of each image. Your finished style rules should look something like this:
+Under `figure.insert img` we need some of the same rules, a `float:right`, a `width:33%`, and a few others. You may already have a `box-shadow:none` rule but if you don’t consider adding one. Most importantly you need a new rule with `shape-image-threshold`, and set that to `0.1`. Optionally, you can set a `margin-bottom` of about `-1em`, but your mileage will vary on that front, it will depend on the size of your caption and the bounding box of each image. Your finished style rules should look something like this:
 
 ```css
 figure.insert {
@@ -56,16 +56,14 @@ Save your CSS file and load or reload Foundry
 
 Here’s a page in Foundry with text and an image from a Pathfinder Adventure. This technique is system neutral but I love Pathfinder so I typically am adapting adventures from that system.
 
-Open the HTML view of the Journal and scroll to the image. This image already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the src quote with the file path, we want to type out: “style=“shape-outside: url()””. You can write that down and then I would keep it in a notepad or in a journal in Foundry so you can copy and paste it easily. You can also press the Windows Key + V to see your copy history and select it from there.
+Open the HTML view of the Journal and scroll to the image. This image already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the src quote with the file path, we want to type out: `style=“shape-outside: url()”`. You can write that down and then I would keep it in a notepad or in a journal in Foundry so you can copy and paste it easily. You can also press the Windows Key + V to see your copy history and select it from there.
 
-Inside the parentheses for the URL(), we need to add the file path.. Simply select the whole file path from src=“” and paste that into the parentheses.
+Inside the parentheses for the `url()`, we need to add the file path. Simply select the whole file path from `src=“modules/your-awesome-module-name/assets/a-cool-picture.webp”` and paste that into the parentheses.
 
 Once you save the journal the shape of the image will automatically be used to wrap the text closely around it.
 
-You will need to navigate around your journal and insert that style rule via HTML to each image that you want to have the text wrap like this. Every time that you do this you will need to copy and paste the file path that matches the image into the url().
+You will need to navigate around your journal and insert that style rule via HTML to each image that you want to have the text wrap like this. Every time that you do this you will need to copy and paste the file path that matches the image into the `url()`.
 
 To tweak this behavior you can open the inspector using F12 and click on this little arrow on the top left part of the panel. If you hover over the image you should see a purple shape covering the image, that is the shape that is used to wrap the text. Click on the image and the element will pull up in this giant dropdown menu, you can hover over the element in the panel to see the purple shape as well. If the shape looks wrong or the spacing isn’t the way you want, this panel is where you can start messing with the margins of the different elements. There’s a visual editor over here which shows the value for the margin, border, and padding in each direction, you can edit it here but it can be a little more finicky.
 
-Since we’re talking about inserted images with captions, I want to quickly point out a tweak you can make to your figcaption element. If you have a long caption it may spill over longer than one line, but you might find it annoying to have it change between one line and two as you re-size the page. If you open the HTML view you can force the caption to split using the <br> element, this is basically a linebreak you can place inside an HTML element.
-
-Now I’m not an expert in front end development or web design by any means, only a hobbyist. It’s possible that there’s a better way than what I described. Please feel free to offer any insight you have in the comments, but I ask that you be polite. This is brand new to me so if there’s an easier way I likely don’t know about it. I am not going to be updating my module, I don’t think everyone will want this change and as I noted making this change will require manual work and adding a bespoke style rule to each image in the journal.
+Since we’re talking about inserted images with captions, I want to quickly point out a tweak you can make to your `figcaption` element. If you have a long caption it may spill over longer than one line, but you might find it annoying to have it change between one line and two as you re-size the page. If you open the HTML view you can force the caption to split using the `<br>` element, this is basically a linebreak you can place inside an HTML element.
