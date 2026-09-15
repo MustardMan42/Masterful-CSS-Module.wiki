@@ -73,6 +73,15 @@ You can write that down and then I would keep it in a notepad or in a journal in
 
 Inside the parentheses for the `url()`, we need to add the file path. Simply select the whole file path from `src=“modules/your-awesome-module-name/assets/a-cool-picture.webp”` and paste that into the parentheses.
 
+Your final code will look something like this:
+
+```html
+<figure class="insert">
+    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style=“shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)>
+    <figcaption>A Cool Caption</figcaption>
+</figure>
+```
+
 Once you save the journal the shape of the image will automatically be used to wrap the text closely around it.
 
 You will need to navigate around your journal and insert that style rule via HTML to each image that you want to have the text wrap like this. Every time that you do this you will need to copy and paste the file path that matches the image into the `url()`.
