@@ -87,4 +87,11 @@ You will need to navigate around your journal and insert that style rule via HTM
 
 To tweak this behavior you can open the inspector using F12 and click on this little arrow on the top left part of the panel. If you hover over the image you should see a purple shape covering the image, that is the shape that is used to wrap the text. Click on the image and the element will pull up in this giant dropdown menu, you can hover over the element in the panel to see the purple shape as well. If the shape looks wrong or the spacing isn’t the way you want, this panel is where you can start messing with the margins of the different elements. There’s a visual editor over here which shows the value for the margin, border, and padding in each direction, you can edit it here but it can be a little more finicky.
 
-Since we’re talking about inserted images with captions, I want to quickly point out a tweak you can make to your `<figcaption>` element. If you have a long caption it may spill over longer than one line, but you might find it annoying to have it change between one line and two as you re-size the page. If you open the HTML view you can force the caption to split using the `<br>` element, this is basically a linebreak you can place inside an HTML element.
+Since we’re talking about inserted images with captions, I want to quickly point out a tweak you can make to your `<figcaption>` element. If you have a long caption it may spill over longer than one line, but you might find it annoying to have it change between one line and two as you re-size the page. If you open the HTML view you can force the caption to split using the `<br>` element, this is basically a linebreak you can place inside an HTML element. That would like something like this:
+
+```html
+<figure class="insert">
+    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style=“shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)>
+    <figcaption>A Caption That Is<br>Actually Really Long</figcaption>
+</figure>
+```
