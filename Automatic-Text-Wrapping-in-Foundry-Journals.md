@@ -56,7 +56,17 @@ Save your CSS file and load or reload Foundry
 
 Here’s a page in Foundry with text and an image from a Pathfinder Adventure. This technique is system neutral but I love Pathfinder so I typically am adapting adventures from that system.
 
-Open the HTML view of the Journal and scroll to the image. This image already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the src quote with the file path, we want to type out: `style=“shape-outside: url()”`. You can write that down and then I would keep it in a notepad or in a journal in Foundry so you can copy and paste it easily. You can also press the Windows Key + V to see your copy history and select it from there.
+Open the HTML view of the Journal and scroll to the image. You should see some HTML code that looks something like the following:
+
+```html
+<img class="insert" src="modules/your-awesome-module-name/assets/a-cool-picture.webp">
+```
+
+This image already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the  quote with the file path, we want to type or copy/paste:
+```html
+style=“shape-outside: url()”
+```
+You can write that down and then I would keep it in a notepad or in a journal in Foundry so you can copy and paste it easily. You can also press the Windows Key + V to see your copy history and select it from there.
 
 Inside the parentheses for the `url()`, we need to add the file path. Simply select the whole file path from `src=“modules/your-awesome-module-name/assets/a-cool-picture.webp”` and paste that into the parentheses.
 
@@ -66,4 +76,4 @@ You will need to navigate around your journal and insert that style rule via HTM
 
 To tweak this behavior you can open the inspector using F12 and click on this little arrow on the top left part of the panel. If you hover over the image you should see a purple shape covering the image, that is the shape that is used to wrap the text. Click on the image and the element will pull up in this giant dropdown menu, you can hover over the element in the panel to see the purple shape as well. If the shape looks wrong or the spacing isn’t the way you want, this panel is where you can start messing with the margins of the different elements. There’s a visual editor over here which shows the value for the margin, border, and padding in each direction, you can edit it here but it can be a little more finicky.
 
-Since we’re talking about inserted images with captions, I want to quickly point out a tweak you can make to your `figcaption` element. If you have a long caption it may spill over longer than one line, but you might find it annoying to have it change between one line and two as you re-size the page. If you open the HTML view you can force the caption to split using the `<br>` element, this is basically a linebreak you can place inside an HTML element.
+Since we’re talking about inserted images with captions, I want to quickly point out a tweak you can make to your `<figcaption>` element. If you have a long caption it may spill over longer than one line, but you might find it annoying to have it change between one line and two as you re-size the page. If you open the HTML view you can force the caption to split using the `<br>` element, this is basically a linebreak you can place inside an HTML element.
