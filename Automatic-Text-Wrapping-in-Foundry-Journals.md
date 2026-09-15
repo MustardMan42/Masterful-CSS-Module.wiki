@@ -1,3 +1,4 @@
+#Automatic Text Wrapping
 I finally cracked the code on text wrapping via CSS. If you read an official adventure in book or .pdf form you can see that Paizo lays out their content in two columns, complete with read aloud sections, side-bars, and inserted images. I discovered that Demiplane uses the `shape-outside` property to wrap the text very closely around the edges of the images for a few of their adventures [like A Few Flowers More](https://app.demiplane.com/nexus/pathfinder2e/sources/a-few-flowers-more/adventure#TheBreachModerate4), and this inspired me to attempt the same thing in Foundry. I was able to “figure” out a technique that works for me, which I will now share.
 
 Here’s my quick assumptions. I’m assuming that you’ve already followed one of my guides and have an adventure page, and have injected your CSS file into Foundry using my module or by creating your own. I’m assuming that you have an image with built in transparency, like a .png or .webp, if you have a .jpeg the image may not have transparency so it will take more work. We need to make a few tweaks to the existing style rules for `<figure>` HTML elements. As a reminder, here’s the style rules from my [guide](https://github.com/MustardMan42/Masterful-CSS-Module#step-3-embedding-an-image) for `<figure>` elements:
@@ -96,9 +97,15 @@ Since we’re talking about inserted images with captions, I want to quickly poi
 </figure>
 ```
 
+#Manual Text Wrapping
 Before closing I will impart an ancient wisdom to you regarding manually creating the "shape" of a `shape-outside` rule. It is possible to set `shape-outside` to a standard shape like a square or a circle, or even a complex shape you can draw. The issue is it's hard to do that in Foundry. If you host Foundry remotely, and access your hosted server via FireFox, there is a way to edit the shapes however.
 
 Open the HTML view of your journal and navigate to an inserted image. Add the following into the `<img>`
 ```html
 style="shape-outside: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%)"
 ```
+Now press F12 to open the inspector and use the Element Picker arrow to click on the image. If you look in the style rules panel you'll see that rule under "This Element", but you can click on the polygon symbol. This will cause a rectangle to appear around your image in the journal, and you can move the round handles around to adjust the shape. If you double-click on a line between the handles it will create a new handle, double-click on an existing handle to delete it.
+
+You will still need to adjust your CSS rules as specified above.
+
+There's not a strong advantage to this method over the automatic one, but it could be useful if the transparency of your image is not consistent. You could also use this if the automatic shape is too small or too big.
