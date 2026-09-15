@@ -66,17 +66,17 @@ Open the HTML view of the Journal and scroll to the image. You should see some H
 
 This `<figure>` already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the quote with the file path, we want to type or copy/paste:
 ```html
-style=“shape-outside: url()”
+style="shape-outside: url()"
 ```
 You can write that down and then I would keep it in a notepad or in a journal in Foundry so you can copy and paste it easily. You can also press the Windows Key + V to see your copy history and select it from there.
 
-Inside the parentheses for the `url()`, we need to add the file path. Simply select the whole file path from `src=“modules/your-awesome-module-name/assets/a-cool-picture.webp”` and paste that into the parentheses.
+Inside the parentheses for the `url()`, we need to add the file path. Simply select the whole file path from `src="modules/your-awesome-module-name/assets/a-cool-picture.webp"` and paste that into the parentheses.
 
 Your final code will look something like this:
 
 ```html
 <figure class="insert">
-    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style=“shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)>
+    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style="shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)">
     <figcaption>A Cool Caption</figcaption>
 </figure>
 ```
@@ -91,7 +91,14 @@ Since we’re talking about inserted images with captions, I want to quickly poi
 
 ```html
 <figure class="insert">
-    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style=“shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)>
+    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style="shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)">
     <figcaption>A Caption That Is<br>Actually Really Long</figcaption>
 </figure>
+```
+
+Before closing I will impart an ancient wisdom to you regarding manually creating the "shape" of a `shape-outside` rule. It is possible to set `shape-outside` to a standard shape like a square or a circle, or even a complex shape you can draw. The issue is it's hard to do that in Foundry. If you host Foundry remotely, and access your hosted server via FireFox, there is a way to edit the shapes however.
+
+Open the HTML view of your journal and navigate to an inserted image. Add the following into the `<img>`
+```html
+style="shape-outside: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%)"
 ```
