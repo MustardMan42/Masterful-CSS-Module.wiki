@@ -33,7 +33,6 @@ figure.insert {
 figure.insert figcaption {
   float: right;
   clear: right;
-
   width: 33%;
   margin: 0;
   padding-top: 0.25em;
@@ -45,10 +44,10 @@ figure.insert figcaption {
 figure.insert img {
   float: right;
   width: 33%;
-  border: none;
-  margin-bottom: -1em;
-  box-shadow: none;
   shape-image-threshold: 0.1;
+  margin-bottom: -1em;
+  border: none;
+  box-shadow: none;
 }
 ```
 
