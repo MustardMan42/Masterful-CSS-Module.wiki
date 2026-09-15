@@ -75,7 +75,7 @@ Inside the parentheses for the `url()`, we need to add the file path. Simply sel
 
 Your final code will look something like this:
 
-```html
+```html wordwrap=on
 <figure class="insert">
     <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style=“shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)>
     <figcaption>A Cool Caption</figcaption>
