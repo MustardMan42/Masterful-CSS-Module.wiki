@@ -1,17 +1,17 @@
-Folks, I’m here with a quick video because I finally cracked the code on text wrapping via CSS. If you read an official adventure in book or PDF form you can see that Paizo lays out their content in two columns, complete with read aloud sections, side-bars, and inserted images. I discovered that Demiplane uses the `shape-outside` property to wrap the text very closely around the edges of the images for a few of their adventures [like A Few Flowers More](https://app.demiplane.com/nexus/pathfinder2e/sources/a-few-flowers-more/adventure#TheBreachModerate4), and this inspired me to attempt the same thing in Foundry. I was able to “figure” out a technique that works for me, which I will now share.
+I finally cracked the code on text wrapping via CSS. If you read an official adventure in book or .pdf form you can see that Paizo lays out their content in two columns, complete with read aloud sections, side-bars, and inserted images. I discovered that Demiplane uses the `shape-outside` property to wrap the text very closely around the edges of the images for a few of their adventures [like A Few Flowers More](https://app.demiplane.com/nexus/pathfinder2e/sources/a-few-flowers-more/adventure#TheBreachModerate4), and this inspired me to attempt the same thing in Foundry. I was able to “figure” out a technique that works for me, which I will now share.
 
-Here’s my quick assumptions. I’m assuming that you’ve already followed one of my guides and have an adventure page, and have injected your CSS file into Foundry using my module or by creating your own. I’m assuming that you have an image with built in transparency, like a .PNG or .WEBP, if you have a .JPEG the image may not have transparency so it will take more work. We need to make a few tweaks to the existing style rules for figures. Here’s what I have in my guide already:
+Here’s my quick assumptions. I’m assuming that you’ve already followed one of my guides and have an adventure page, and have injected your CSS file into Foundry using my module or by creating your own. I’m assuming that you have an image with built in transparency, like a .png or .webp, if you have a .jpeg the image may not have transparency so it will take more work. We need to make a few tweaks to the existing style rules for figures. As a reminder, here’s the style rules from my guide for `<figure>` elements:
 
 ```css
 figure.insert {
    float: right;
    max-width: 33%;
-   margin: none;
+   margin: 0;
 }
 figure.insert figcaption {
    font-family: 'Gelasio';
    text-transform: uppercase;
-   font-style: normal;
+   font-style: unset;
 }
 figure.insert img {
    border: none;
@@ -19,12 +19,11 @@ figure.insert img {
 }
 ```
 
-
 To facilitate this feature we need to remove the `float` and `width` rules from the figure itself and instead have them apply only to the `figure.insert figcaption` and the `figure.insert img`. The only rule remaining under the `figure.insert` is the margin.
 
 Under the `figure.insert figcaption` we need to add a `float: right`, a `clear: right`, a `width: 33%`, and a `padding-top: 0.25em` I also add a `margin: 0` for the caption, personally.
 
-Under `figure.insert img` we need some of the same rules, a `float:right`, a `width:33%`, and a few others. You may already have a `box-shadow:none` rule but if you don’t consider adding one. Most importantly you need a new rule with `shape-image-threshold`, and set that to `0.1`. Optionally, you can set a `margin-bottom` of about `-1em`, but your mileage will vary on that front, it will depend on the size of your caption and the bounding box of each image. Your finished style rules should look something like this:
+Under `figure.insert img` we need some of the same rules, a `float: right`, a `width: 33%`, and a few others. You may already have a `box-shadow: none` rule but if you don’t consider adding one. Most importantly you need a new rule with `shape-image-threshold`, and set that to `0.1`. Optionally, you can set a `margin-bottom` of about `-1em`, but your mileage will vary on that front, it will depend on the size of your caption and the bounding box of each image. Your finished style rules should look something like this:
 
 ```css
 figure.insert {
@@ -38,7 +37,7 @@ figure.insert figcaption {
   margin: 0;
   padding-top: 0.25em;
 
-  font-family: 'Sabon';
+  font-family: 'Gelasio';
   text-transform: uppercase;
   font-style: normal;
 }
