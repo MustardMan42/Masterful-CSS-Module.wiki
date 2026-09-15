@@ -1,6 +1,6 @@
 I finally cracked the code on text wrapping via CSS. If you read an official adventure in book or .pdf form you can see that Paizo lays out their content in two columns, complete with read aloud sections, side-bars, and inserted images. I discovered that Demiplane uses the `shape-outside` property to wrap the text very closely around the edges of the images for a few of their adventures [like A Few Flowers More](https://app.demiplane.com/nexus/pathfinder2e/sources/a-few-flowers-more/adventure#TheBreachModerate4), and this inspired me to attempt the same thing in Foundry. I was able to “figure” out a technique that works for me, which I will now share.
 
-Here’s my quick assumptions. I’m assuming that you’ve already followed one of my guides and have an adventure page, and have injected your CSS file into Foundry using my module or by creating your own. I’m assuming that you have an image with built in transparency, like a .png or .webp, if you have a .jpeg the image may not have transparency so it will take more work. We need to make a few tweaks to the existing style rules for figures. As a reminder, here’s the style rules from my guide for `<figure>` elements:
+Here’s my quick assumptions. I’m assuming that you’ve already followed one of my guides and have an adventure page, and have injected your CSS file into Foundry using my module or by creating your own. I’m assuming that you have an image with built in transparency, like a .png or .webp, if you have a .jpeg the image may not have transparency so it will take more work. We need to make a few tweaks to the existing style rules for `<figure>` HTML elements. As a reminder, here’s the style rules from my [guide](https://github.com/MustardMan42/Masterful-CSS-Module#step-3-embedding-an-image) for `<figure>` elements:
 
 ```css
 figure.insert {
@@ -74,7 +74,7 @@ Inside the parentheses for the `url()`, we need to add the file path. Simply sel
 
 Your final code will look something like this:
 
-```html wordwrap=on
+```html
 <figure class="insert">
     <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp" style=“shape-outside: url(modules/your-awesome-module-name/assets/a-cool-picture.webp)>
     <figcaption>A Cool Caption</figcaption>
