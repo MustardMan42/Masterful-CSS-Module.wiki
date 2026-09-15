@@ -1,4 +1,4 @@
-Folks, I’m here with a quick video because I finally cracked the code on text wrapping via CSS. If you read an official adventure in book or PDF form you can see that Paizo lays out their content in two columns, complete with read aloud sections, side-bars, and inserted images. I discovered that Demiplane uses the shape-outside property to wrap the text very closely around the edges of the images for a few of their adventures, and this inspired me to attempt the same thing in Foundry. I was able to “figure” out a technique that works for me, which I will now share.
+Folks, I’m here with a quick video because I finally cracked the code on text wrapping via CSS. If you read an official adventure in book or PDF form you can see that Paizo lays out their content in two columns, complete with read aloud sections, side-bars, and inserted images. I discovered that Demiplane uses the `shape-outside` property to wrap the text very closely around the edges of the images for a few of their adventures [like A Few Flowers More](https://app.demiplane.com/nexus/pathfinder2e/sources/a-few-flowers-more/adventure#TheBreachModerate4), and this inspired me to attempt the same thing in Foundry. I was able to “figure” out a technique that works for me, which I will now share.
 
 Here’s my quick assumptions. I’m assuming that you’ve already followed one of my guides and have an adventure page, and have injected your CSS file into Foundry using my module or by creating your own. I’m assuming that you have an image with built in transparency, like a .PNG or .WEBP, if you have a .JPEG the image may not have transparency so it will take more work. We need to make a few tweaks to the existing style rules for figures. Here’s what I have in my guide already:
 
@@ -65,7 +65,7 @@ Open the HTML view of the Journal and scroll to the image. You should see some H
 </figure>
 ```
 
-This image already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the  quote with the file path, we want to type or copy/paste:
+This `<figure>` already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the quote with the file path, we want to type or copy/paste:
 ```html
 style=“shape-outside: url()”
 ```
