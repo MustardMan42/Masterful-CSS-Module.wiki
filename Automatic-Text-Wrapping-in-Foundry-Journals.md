@@ -6,15 +6,16 @@ Here’s my quick assumptions. I’m assuming that you’ve already followed one
 figure.insert {
    float: right;
    max-width: 33%;
-   margin: 0;
+   margin: none;
 }
 figure.insert figcaption {
    font-family: 'Gelasio';
    text-transform: uppercase;
-   font-style: unset;
+   font-style: normal;
 }
 figure.insert img {
-   border: 0;
+   border: none;
+   box-shadow: none;
 }
 ```
 
@@ -27,26 +28,27 @@ Under img we need some of the same rules, a float:right, a width:33%, and a few 
 
 ```css
 figure.insert {
-margin: 0;
+  margin: 0;
 }
 figure.insert figcaption {
-float: right;
-clear: right;
-width: 33%;
-margin: 0;
-padding-top: 0.25em;
+  float: right;
+  clear: right;
 
-font-family: 'Sabon';
-text-transform: uppercase;
-font-style: normal;
+  width: 33%;
+  margin: 0;
+  padding-top: 0.25em;
+
+  font-family: 'Sabon';
+  text-transform: uppercase;
+  font-style: normal;
 }
 figure.insert img {
-float: right;
-width: 33%;
-border: none;
-margin-bottom: -1em;
-box-shadow: none;
-shape-image-threshold: 0.1;
+  float: right;
+  width: 33%;
+  border: none;
+  margin-bottom: -1em;
+  box-shadow: none;
+  shape-image-threshold: 0.1;
 }
 ```
 
