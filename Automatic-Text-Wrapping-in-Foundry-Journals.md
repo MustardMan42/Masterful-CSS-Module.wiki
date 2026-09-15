@@ -59,7 +59,10 @@ Here’s a page in Foundry with text and an image from a Pathfinder Adventure. T
 Open the HTML view of the Journal and scroll to the image. You should see some HTML code that looks something like the following:
 
 ```html
-<img class="insert" src="modules/your-awesome-module-name/assets/a-cool-picture.webp">
+<figure class="insert">
+    <img src="modules/your-awesome-module-name/assets/a-cool-picture.webp">
+    <figcaption>A Cool Caption</figcaption>
+</figure>
 ```
 
 This image already has a class of insert, but we need to add a style rule in HTML to this image. Inside the carat, but not inside the  quote with the file path, we want to type or copy/paste:
