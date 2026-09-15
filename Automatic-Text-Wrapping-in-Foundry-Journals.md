@@ -104,8 +104,8 @@ Open the HTML view of your journal and navigate to an inserted image. Add the fo
 ```html
 style="shape-outside: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%)"
 ```
-Now press F12 to open the inspector and use the Element Picker arrow to click on the image. If you look in the style rules panel you'll see that rule under "This Element", but you can click on the polygon symbol. This will cause a rectangle to appear around your image in the journal, and you can move the round handles around to adjust the shape. If you double-click on a line between the handles it will create a new handle, double-click on an existing handle to delete it.
+Now press F12 to open the inspector and use the Element Picker arrow to click on the image. If you look in the style rules panel you'll see that rule under "This Element", but you can click on the polygon symbol. This will cause a rectangle to appear around your image in the journal, and you can move the round handles around to adjust the shape. If you double-click on a line between the handles it will create a new handle, double-click on an existing handle to delete it. You will need to copy the adjusted `polygon(x% y%, x% y%, x% y%, x% y%,)` from the style window and paste that into the HTML of your journal to save that adjusted shape.
 
 You will still need to adjust your CSS rules as specified above.
 
-There's not a strong advantage to this method over the automatic one, but it could be useful if the transparency of your image is not consistent. You could also use this if the automatic shape is too small or too big.
+There's not a strong advantage to this method over the automatic one, but it could be useful if the transparency of your image is not consistent. You could also use this if the automatic shape is too small or too big. For more information about the `shape-outside` rule I recommend looking at the [Mozilla Documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside)
